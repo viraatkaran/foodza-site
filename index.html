@@ -107,6 +107,28 @@
     color: var(--muted);
     margin: 0 0 28px;
   }
+  .faq {
+    margin: 0 0 32px;
+  }
+  .faq h2 {
+    font-size: 20px;
+    margin: 0 0 16px;
+  }
+  .faq-item {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 16px 18px;
+    margin-bottom: 12px;
+  }
+  .faq-item p {
+    margin: 8px 0 0;
+    font-size: 15px;
+    color: var(--muted);
+  }
+  .faq-item strong {
+    font-size: 16px;
+  }
   footer {
     font-size: 13px;
     color: var(--muted);
@@ -138,10 +160,94 @@
     <p class="consent">Clicking opens your email app. We'll use your address only to tell you when Foodza launches, won't share or sell it, and will delete it after launch or when you ask. Reply "unsubscribe" anytime.</p>
   </div>
 
+  <section class="faq">
+    <h2>Frequently asked questions</h2>
+    <div class="faq-item">
+      <strong>What is Foodza?</strong>
+      <p>Foodza is an iPhone app that scans nutrition labels, barcodes and meals and explains what's in them in plain words, checked against your own allergies and goals.</p>
+    </div>
+    <div class="faq-item">
+      <strong>Is Foodza available to download now?</strong>
+      <p>Not yet — Foodza is coming soon to the App Store. Use the button above to get an email when it launches.</p>
+    </div>
+    <div class="faq-item">
+      <strong>Can Foodza check for food allergens?</strong>
+      <p>Yes. You tell Foodza your allergies, dietary preferences and goals, and it flags anything in a scanned label, barcode or meal that doesn't fit, along with the reason.</p>
+    </div>
+    <div class="faq-item">
+      <strong>Does Foodza scan meals, or only packaged food with a label?</strong>
+      <p>Both. It reads nutrition labels and barcodes on packaged food, and it can also estimate what's on a plate from a photo of a meal that has no label at all.</p>
+    </div>
+    <div class="faq-item">
+      <strong>Do I need to create an account to use Foodza?</strong>
+      <p>No. Scanning, allergen checks, your food diary and your profile all work signed out and stay on your phone.</p>
+    </div>
+    <div class="faq-item">
+      <strong>Is Foodza a medical device or a source of medical advice?</strong>
+      <p>No. Foodza is not a medical device and does not give medical advice.</p>
+    </div>
+  </section>
+
   <footer>
     <p>&copy; Reaper Deep Technologies. Foodza is an independent product and is not affiliated with Apple Inc.<br>
     <a href="privacy.html">Privacy policy</a></p>
   </footer>
 </div>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is Foodza?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Foodza is an iPhone app that scans nutrition labels, barcodes and meals and explains what's in them in plain words, checked against your own allergies and goals."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is Foodza available to download now?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Not yet — Foodza is coming soon to the App Store. You can sign up to be notified when it launches."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can Foodza check for food allergens?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. You tell Foodza your allergies, dietary preferences and goals, and it flags anything in a scanned label, barcode or meal that doesn't fit, along with the reason."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does Foodza scan meals, or only packaged food with a label?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Both. It reads nutrition labels and barcodes on packaged food, and it can also estimate what's on a plate from a photo of a meal that has no label at all."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do I need to create an account to use Foodza?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Scanning, allergen checks, your food diary and your profile all work signed out and stay on your phone."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is Foodza a medical device or a source of medical advice?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Foodza is not a medical device and does not give medical advice."
+      }
+    }
+  ]
+}
+</script>
 </body>
 </html>
