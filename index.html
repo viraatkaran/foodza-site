@@ -113,6 +113,41 @@
     text-align: center;
   }
   footer a { color: var(--muted); }
+  .sugar {
+    margin: 0 0 28px;
+  }
+  .sugar h2 {
+    font-size: 20px;
+    margin: 0 0 8px;
+  }
+  .sugar-intro {
+    margin: 0 0 16px;
+  }
+  .sugar-names {
+    list-style: none;
+    margin: 0 0 16px;
+    padding: 0;
+    display: grid;
+    gap: 8px;
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .sugar-names li {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 10px 14px;
+    font-size: 14px;
+  }
+  .sugar-rule {
+    font-size: 14px;
+    color: var(--muted);
+    margin: 0;
+  }
+  @media (max-width: 420px) {
+    .sugar-names {
+      grid-template-columns: 1fr;
+    }
+  }
 </style>
 </head>
 <body>
@@ -137,6 +172,24 @@
     <a class="btn" href="mailto:support@aimaccleaner.com?subject=Foodza%20waitlist&amp;body=Please%20let%20me%20know%20when%20Foodza%20launches.">Get notified when Foodza launches</a>
     <p class="consent">Clicking opens your email app. We'll use your address only to tell you when Foodza launches, won't share or sell it, and will delete it after launch or when you ask. Reply "unsubscribe" anytime.</p>
   </div>
+
+  <section class="sugar">
+    <h2>Sneaky names for sugar</h2>
+    <p class="pitch sugar-intro">Ingredient lists often use names most people don't recognize as sugar. Here are some to look for:</p>
+    <ul class="sugar-names">
+      <li>Dextrose</li>
+      <li>Maltose</li>
+      <li>Sucrose</li>
+      <li>High-fructose corn syrup</li>
+      <li>Rice syrup</li>
+      <li>Cane juice</li>
+      <li>Barley malt</li>
+      <li>Agave nectar</li>
+      <li>Maltodextrin</li>
+      <li>Fruit juice concentrate</li>
+    </ul>
+    <p class="sugar-rule"><strong>Rule of thumb:</strong> if a name ends in "-ose", or has "syrup", "juice" or "nectar" in it, treat it as sugar.</p>
+  </section>
 
   <footer>
     <p>&copy; Reaper Deep Technologies. Foodza is an independent product and is not affiliated with Apple Inc.<br>
