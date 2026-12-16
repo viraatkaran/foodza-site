@@ -1,0 +1,31 @@
+# Foodza
+
+> Foodza is an iPhone app that scans nutrition labels, barcodes and meals and tells you what it means for you. Coming soon to the App Store. Foodza is not a medical device and does not give medical advice.
+
+## What Foodza does
+
+- Scan labels and barcodes: point your camera at a nutrition label or barcode and get a plain-words read-out of what is in the product.
+- Scan a meal: photograph your plate and get an estimate of what is on it, not only packaged food.
+- Checked against your own allergies and goals: tell Foodza your allergies, dietary preferences and goals, and it flags what does not fit, with the reason.
+- Ingredients and additives explained: see what each ingredient or additive is, with the source of the information named.
+- Healthier alternatives: get suggestions for similar products you could choose instead.
+- A food diary and insights: every scan can go into your diary, so you can see patterns over time.
+- Works without an account: scanning, allergen checks, your diary and your profile work signed out and stay on your phone.
+
+## Pricing
+
+- Free: 5 barcode scans and 5 label photos a month, allergen detection always on, full diary access.
+- Premium: unlimited barcode scans, 40 label photos a month, the reasoning behind every score, named healthier alternatives, four weeks of diary history read as a habit, a coach, and a day's recipes chosen around your allergies and diet. Premium is an auto-renewing subscription managed through your Apple Account.
+
+## Status
+
+Foodza is not yet available on the App Store. This page's "Get notified when Foodza launches" button lets you leave your email to be notified at launch.
+
+## Who it's not for
+
+Foodza does not diagnose or treat any condition and is not a substitute for medical advice. If a label or barcode has no data, Foodza says so rather than guessing.
+
+## Pages
+
+- [Home](/index.html): overview, feature list and the launch-notification signup.
+- [Privacy policy](/privacy.html): how email addresses collected for the waitlist are used and deleted.

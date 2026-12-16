@@ -113,6 +113,22 @@
     text-align: center;
   }
   footer a { color: var(--muted); }
+  .faq {
+    margin: 0 0 32px;
+  }
+  .faq h2 {
+    font-size: 20px;
+    margin: 0 0 16px;
+  }
+  .faq h3 {
+    font-size: 16px;
+    margin: 20px 0 4px;
+  }
+  .faq p {
+    font-size: 15px;
+    color: var(--muted);
+    margin: 0;
+  }
 </style>
 </head>
 <body>
@@ -138,10 +154,77 @@
     <p class="consent">Clicking opens your email app. We'll use your address only to tell you when Foodza launches, won't share or sell it, and will delete it after launch or when you ask. Reply "unsubscribe" anytime.</p>
   </div>
 
+  <section class="faq">
+    <h2>Frequently asked questions</h2>
+
+    <h3>What does Foodza do?</h3>
+    <p>Foodza scans a nutrition label, a barcode or a photo of a meal and gives you a plain-words read-out of what's in it, checked against your own allergies, dietary preferences and goals.</p>
+
+    <h3>Is Foodza free?</h3>
+    <p>Yes, with limits: the free plan gives you 5 barcode scans and 5 label photos a month, with allergen detection always on and full access to your diary. Premium removes the barcode-scan limit, raises label photos to 40 a month, and adds the reasoning behind every score, named healthier alternatives, four weeks of diary history, a coach and daily recipe suggestions. Premium is an auto-renewing subscription managed through your Apple Account.</p>
+
+    <h3>Do I need an account to use Foodza?</h3>
+    <p>No. Scanning, allergen checks, your diary and your profile all work signed out, and stay on your phone.</p>
+
+    <h3>Is Foodza a medical device?</h3>
+    <p>No. Foodza is not a medical device and does not give medical advice. It explains what's in a product and names where that information comes from; it doesn't diagnose or treat any condition.</p>
+
+    <h3>When is Foodza launching?</h3>
+    <p>Foodza is not yet available on the App Store. Use the button above to leave your email and we'll let you know when it launches.</p>
+  </section>
+
   <footer>
     <p>&copy; Reaper Deep Technologies. Foodza is an independent product and is not affiliated with Apple Inc.<br>
     <a href="privacy.html">Privacy policy</a></p>
   </footer>
 </div>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What does Foodza do?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Foodza scans a nutrition label, a barcode or a photo of a meal and gives you a plain-words read-out of what's in it, checked against your own allergies, dietary preferences and goals."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is Foodza free?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, with limits: the free plan gives you 5 barcode scans and 5 label photos a month, with allergen detection always on and full access to your diary. Premium removes the barcode-scan limit, raises label photos to 40 a month, and adds the reasoning behind every score, named healthier alternatives, four weeks of diary history, a coach and daily recipe suggestions. Premium is an auto-renewing subscription managed through your Apple Account."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do I need an account to use Foodza?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Scanning, allergen checks, your diary and your profile all work signed out, and stay on your phone."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is Foodza a medical device?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Foodza is not a medical device and does not give medical advice. It explains what's in a product and names where that information comes from; it doesn't diagnose or treat any condition."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "When is Foodza launching?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Foodza is not yet available on the App Store. Use the button on the page to leave your email and get notified when it launches."
+      }
+    }
+  ]
+}
+</script>
 </body>
 </html>
