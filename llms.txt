@@ -1,0 +1,28 @@
+# Foodza
+
+> Foodza is an iPhone app that scans nutrition labels, barcodes and meals with on-device AI and tells
+> you what it means for you. Foodza is not yet on the App Store — this page is a coming-soon waitlist,
+> with no app, account or payment live yet.
+
+## What it does
+
+- Scans a nutrition label, a barcode or a photo of a meal and explains it in plain language.
+- Flags things worth knowing about an item (for example an allergen or an ingredient a user has asked
+  to watch for), based on what the label or photo shows.
+- A premium subscription (via Apple's StoreKit, once the app ships) is planned for deeper analysis.
+
+## Status
+
+Foodza has not yet launched on the App Store. There is no app to download, no account to create and no
+payment to make today. This page exists only to let people join the waitlist and be told when it
+launches.
+
+## Join the waitlist
+
+The "Get notified when Foodza launches" link on this page opens an email to our waitlist inbox. We use
+the address only to say when Foodza launches, never to share or sell it. Full details: /privacy.html
+
+## Who makes this
+
+Foodza is made by the same team behind AI Mac Cleaner (https://aimaccleaner.com) and Clip Viral
+(https://aiclipviral.com).
