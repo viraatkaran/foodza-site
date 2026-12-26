@@ -1,0 +1,79 @@
+# The Chairman only decides critical changes (his rule, 2026-10-03). This repo had no merge path at
+# all before this workflow: 5 claude/* PRs (#1, #2, #3, #4, #6) sat open since 22 Nov with nothing to
+# merge them (engineering-261225-e6df). Same pattern as mac-cleaner/clip-viral/outbid's own
+# company-gate.yml, adapted for this pre-launch, coming-soon static site: a content-only PR
+# (home page copy, discovery/SEO files, markdown docs) merges itself once nothing critical is
+# touched and the reviewers didn't mark it "Risk: high". privacy.html stays critical and waits for
+# the Chairman — it's legal text, even though it is otherwise a plain static file like index.html.
+
+name: Company gate
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review, edited]
+    branches: [main]
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: company-gate-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+env:
+  # Content that is safe to self-merge: the home page, discovery/SEO files and markdown docs.
+  SAFE_RE: '^(index\.html|llms\.txt|robots\.txt|sitemap\.xml|[^/]+\.md)$'
+  # Legal text, this gate's own config and any future repo tooling/CLAUDE.md stay with the Chairman.
+  CRITICAL_RE: '^(privacy\.html|\.github/|\.claude/|CLAUDE\.md$)'
+
+jobs:
+  gate:
+    if: startsWith(github.head_ref, 'claude/') && github.event.pull_request.head.repo.full_name == github.repository && !github.event.pull_request.draft
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 0
+
+      - name: Scope
+        id: scope
+        env:
+          BODY: ${{ github.event.pull_request.body }}
+        run: |
+          changed=$(git diff --name-only origin/main...HEAD)
+          echo "$changed"
+
+          critical=$(echo "$changed" | grep -E "$CRITICAL_RE" || true)
+          unsafe=$(echo "$changed" | grep -vE "$SAFE_RE" || true)
+
+          if [ -n "$critical" ] || [ -n "$unsafe" ]; then
+            why=$(printf '%s\n%s' "$critical" "$unsafe" | grep -v '^$' | sort -u)
+            { echo "verdict=critical"; echo "why<<EOF"; echo "$why"; echo "EOF"; } >> "$GITHUB_OUTPUT"
+          elif printf '%s' "$BODY" | grep -qiE 'risk:\**[[:space:]]*\**high'; then
+            echo "verdict=risky" >> "$GITHUB_OUTPUT"
+          else
+            echo "verdict=safe" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Merge (content-only, nothing critical, checks passed)
+        if: steps.scope.outputs.verdict == 'safe'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ github.event.pull_request.number }}
+        run: |
+          gh pr comment "$PR" --body "Content-only and nothing critical, so the company merged it itself (Chairman's rule, 2026-10-03)."
+          gh pr merge "$PR" --squash --delete-branch
+
+      - name: Leave for the Chairman
+        if: steps.scope.outputs.verdict == 'critical' || steps.scope.outputs.verdict == 'risky'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ github.event.pull_request.number }}
+          WHY: ${{ steps.scope.outputs.why }}
+          VERDICT: ${{ steps.scope.outputs.verdict }}
+        run: |
+          if [ "$VERDICT" = critical ]; then reason="it touches critical files:"$'\n'"$(echo "$WHY" | sed 's/^/- /')"; else reason="the reviewers marked it Risk: high."; fi
+          gh pr comment "$PR" --body "Waiting for the Chairman because $reason"
